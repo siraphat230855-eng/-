@@ -16,10 +16,9 @@
       padding: 20px;
     }
 
-    @property --angle {
-      syntax: "<angle>";
-      initial-value: 0deg;
-      inherits: false;
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
     }
 
     .card {
@@ -31,16 +30,18 @@
       max-width: 400px;
       text-align: center;
       box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
       z-index: 1;
     }
 
     .card::before {
       content: "";
       position: absolute;
-      inset: -3px;
-      border-radius: 23px;
+      width: 220%;
+      height: 220%;
+      top: -60%;
+      left: -60%;
       background: conic-gradient(
-        from var(--angle),
         #ff0055,
         #ff7700,
         #ffee00,
@@ -49,23 +50,17 @@
         #8833ff,
         #ff0055
       );
-      z-index: -1;
-      animation: spinBorder 4s linear infinite;
+      animation: spin 4s linear infinite;
+      z-index: -2;
     }
 
     .card::after {
       content: "";
       position: absolute;
-      inset: 0;
-      border-radius: 20px;
+      inset: 3px;
+      border-radius: 17px;
       background: #222235;
       z-index: -1;
-    }
-
-    @keyframes spinBorder {
-      to {
-        --angle: 360deg;
-      }
     }
 
     .avatar {
@@ -96,18 +91,19 @@
       color: #fff;
       font-weight: 600;
       font-size: 16px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      z-index: 1;
       overflow: hidden;
+      z-index: 1;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn::before {
       content: "";
       position: absolute;
-      inset: -3px;
-      border-radius: 15px;
+      width: 260%;
+      height: 450%;
+      top: -175%;
+      left: -80%;
       background: conic-gradient(
-        from calc(var(--angle) + 90deg),
         #ff0055,
         #ff7700,
         #ffee00,
@@ -116,8 +112,8 @@
         #8833ff,
         #ff0055
       );
+      animation: spin 3s linear infinite;
       z-index: -2;
-      animation: spinBorder 3s linear infinite;
     }
 
     .btn::after {
