@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>รวมลิงก์ช่องทางการติดต่อ</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      background: linear-gradient(135deg, #1e1e2f 0%, #2a2a40 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 32px 24px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    }
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+    }
+    h1 { font-size: 22px; margin-bottom: 6px; }
+    p.bio { font-size: 14px; color: #cbd5e1; margin-bottom: 24px; }
+    .links { display: flex; flex-direction: column; gap: 14px; }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      font-size: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); }
+    .line { background: #06C755; }
+    .ig { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+    .fb { background: #1877F2; }
+    .donate { background: linear-gradient(45deg, #f59e0b, #d97706); }
+    footer { margin-top: 24px; font-size: 12px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="avatar">👤</div>
+    <h1>ช่องทางการติดต่อของผม</h1>
+    <p class="bio">กดปุ่มด้านล่างเพื่อติดตามหรือพูดคุยได้เลยครับ</p>
+
+    <div class="links">
+      <a href="https://line.me/ti/p/XMyJgKRDBZ" target="_blank" rel="noopener noreferrer" class="btn line">
+        LINE
+      </a>
+      <a href="https://www.instagram.com/non_pim1?cnvx=MXRrazNkcGl5eWx6Ng%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="btn ig">
+        Instagram
+      </a>
+      <a href="https://www.facebook.com/withyannth?" target="_blank" rel="noopener noreferrer" class="btn fb">
+        Facebook
+      </a>
+      <a href="ใส่ลิงก์โดเนทที่นี่" target="_blank" rel="noopener noreferrer" class="btn donate">
+        โดเนท / สนับสนุน
+      </a>
+    </div>
+
+    <footer>ขอบคุณที่แวะเข้ามาเยี่ยมชมครับ</footer>
+  </div>
+</body>
+</html>
