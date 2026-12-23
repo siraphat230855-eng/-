@@ -1,161 +1,443 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>รวมลิงก์ช่องทางการติดต่อ</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body {
-      background: linear-gradient(135deg, #1e1e2f 0%, #2a2a40 100%);
-      color: #ffffff;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Social | Contact</title>
 
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-    .card {
-      position: relative;
-      background: #222235;
-      border-radius: 20px;
-      padding: 32px 24px;
-      width: 100%;
-      max-width: 400px;
-      text-align: center;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-      overflow: hidden;
-      z-index: 1;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Prompt', sans-serif;
+}
 
-    .card::before {
-      content: "";
-      position: absolute;
-      width: 220%;
-      height: 220%;
-      top: -60%;
-      left: -60%;
-      background: conic-gradient(
-        #ff0055,
-        #ff7700,
-        #ffee00,
-        #00dd55,
-        #00bbff,
-        #8833ff,
-        #ff0055
-      );
-      animation: spin 4s linear infinite;
-      z-index: -2;
-    }
+:root {
+  --purple: #a78bfa;
+  --blue: #38bdf8;
+  --glass: rgba(17, 19, 40, .32);
+}
 
-    .card::after {
-      content: "";
-      position: absolute;
-      inset: 3px;
-      border-radius: 17px;
-      background: #222235;
-      z-index: -1;
-    }
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  color: white;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(91, 33, 182, .38), transparent 45%),
+    radial-gradient(ellipse at 85% 85%, rgba(14, 116, 144, .28), transparent 45%),
+    #050510;
+  overflow-x: hidden;
+  position: relative;
+}
 
-    .avatar {
-      width: 90px;
-      height: 90px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #667eea, #764ba2);
-      margin: 0 auto 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 36px;
-      border: 3px solid rgba(255, 255, 255, 0.3);
-    }
-    h1 { font-size: 22px; margin-bottom: 6px; }
-    p.bio { font-size: 14px; color: #cbd5e1; margin-bottom: 24px; }
-    .links { display: flex; flex-direction: column; gap: 14px; }
+/* BACKGROUND GLOW */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: .18;
+  pointer-events: none;
+  z-index: 0;
+}
 
-    .btn {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 14px 20px;
-      border-radius: 12px;
-      text-decoration: none;
-      color: #fff;
-      font-weight: 600;
-      font-size: 16px;
-      overflow: hidden;
-      z-index: 1;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
+body::before {
+  background: #8b5cf6;
+  top: -120px;
+  left: -100px;
+}
 
-    .btn::before {
-      content: "";
-      position: absolute;
-      width: 260%;
-      height: 450%;
-      top: -175%;
-      left: -80%;
-      background: conic-gradient(
-        #ff0055,
-        #ff7700,
-        #ffee00,
-        #00dd55,
-        #00bbff,
-        #8833ff,
-        #ff0055
-      );
-      animation: spin 3s linear infinite;
-      z-index: -2;
-    }
+body::after {
+  background: #06b6d4;
+  bottom: -130px;
+  right: -100px;
+}
 
-    .btn::after {
-      content: "";
-      position: absolute;
-      inset: 2.5px;
-      border-radius: 10px;
-      z-index: -1;
-    }
+/* SHOOTING STARS */
+.shooting-stars {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
 
-    .btn.line::after { background: #06C755; }
-    .btn.ig::after { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
-    .btn.fb::after { background: #1877F2; }
-    .btn.donate::after { background: linear-gradient(45deg, #f59e0b, #d97706); }
+.shooting-stars span {
+  position: absolute;
+  top: var(--top);
+  right: var(--right);
+  width: 160px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.15),
+    #fff
+  );
+  border-radius: 50%;
+  filter: drop-shadow(0 0 7px #8bdcff);
+  opacity: 0;
+  transform: rotate(-45deg);
+  animation: meteor var(--duration) linear infinite;
+  animation-delay: var(--delay);
+}
 
-    .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); }
+.shooting-stars span::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 12px 3px #8bdcff;
+}
 
-    footer { margin-top: 24px; font-size: 12px; color: #94a3b8; }
-  </style>
+@keyframes meteor {
+  0% {
+    opacity: 0;
+    transform: translate(0,0) rotate(-45deg);
+  }
+  5%, 25% {
+    opacity: 1;
+  }
+  40%, 100% {
+    opacity: 0;
+    transform: translate(-700px,700px) rotate(-45deg);
+  }
+}
+
+/* MAIN CARD */
+.card {
+  width: 100%;
+  max-width: 440px;
+  padding: 38px 27px 27px;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  border-radius: 30px;
+  border: 1px solid rgba(255,255,255,.20);
+  background: rgba(17, 19, 40, .30);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  box-shadow:
+    0 25px 70px rgba(0,0,0,.35),
+    0 0 45px rgba(139,92,246,.10),
+    inset 0 1px 0 rgba(255,255,255,.10);
+  animation: appear .8s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* AVATAR */
+.avatar {
+  width: 112px;
+  height: 112px;
+  margin: auto;
+  border-radius: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 46px;
+  color: white;
+  background: linear-gradient(135deg, #8b5cf6, #2563eb, #06b6d4);
+  border: 1px solid rgba(255,255,255,.45);
+  box-shadow:
+    0 0 35px rgba(139,92,246,.40),
+    inset 0 1px 8px rgba(255,255,255,.25);
+  transform: rotate(-4deg);
+  transition: .4s ease;
+}
+
+.avatar:hover {
+  transform: rotate(0deg) scale(1.06);
+}
+
+/* TITLE */
+h1 {
+  font-size: 25px;
+  font-weight: 700;
+  margin-top: 23px;
+  letter-spacing: .3px;
+  text-shadow: 0 0 20px rgba(167,139,250,.35);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+  padding: 7px 15px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  border-radius: 30px;
+  color: #86efac;
+  background: rgba(34,197,94,.09);
+  border: 1px solid rgba(34,197,94,.25);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: #22c55e;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #22c55e;
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: .35;
+    box-shadow: 0 0 3px #22c55e;
+  }
+}
+
+.bio {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #c2c4dc;
+  margin-top: 15px;
+  margin-bottom: 27px;
+}
+
+/* SOCIAL BUTTONS */
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 19px;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 17px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.055);
+  overflow: hidden;
+  transition: all .3s ease;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255,255,255,.10),
+    transparent
+  );
+  transform: translateX(-120%);
+  transition: .6s ease;
+}
+
+.btn:hover::before {
+  transform: translateX(120%);
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  background: rgba(255,255,255,.11);
+  border-color: rgba(255,255,255,.30);
+  box-shadow: 0 12px 28px rgba(0,0,0,.25);
+}
+
+.btn-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.btn-left i {
+  font-size: 22px;
+  width: 25px;
+  text-align: center;
+}
+
+.btn .arrow {
+  font-size: 12px;
+  color: #9b9db7;
+  position: relative;
+  z-index: 1;
+  transition: .3s;
+}
+
+.btn:hover .arrow {
+  transform: translate(3px, -3px);
+  color: white;
+}
+
+/* ICON COLORS */
+.line .btn-left i { color: #06C755; }
+.ig .btn-left i { color: #ec4899; }
+.fb .btn-left i { color: #3b82f6; }
+.donate .btn-left i { color: #fbbf24; }
+
+.line:hover { border-color: rgba(6,199,85,.45); }
+.ig:hover { border-color: rgba(236,72,153,.45); }
+.fb:hover { border-color: rgba(59,130,246,.45); }
+.donate:hover { border-color: rgba(251,191,36,.45); }
+
+/* FOOTER */
+footer {
+  margin-top: 29px;
+  color: #a1a2ba;
+  font-size: 10px;
+  letter-spacing: 1.3px;
+}
+
+footer span {
+  color: #c4a7ff;
+  text-shadow: 0 0 10px #a78bfa;
+}
+
+/* MOBILE */
+@media(max-width:400px) {
+  body {
+    padding: 16px;
+  }
+
+  .card {
+    padding: 30px 19px 23px;
+    border-radius: 25px;
+  }
+
+  .avatar {
+    width: 98px;
+    height: 98px;
+    font-size: 40px;
+    border-radius: 30px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  .btn {
+    padding: 15px 16px;
+  }
+}
+
+/* REDUCE MOTION */
+@media(prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
 </head>
+
 <body>
-  <div class="card">
-    <div class="avatar">👤</div>
-    <h1>🔥ช่องทางการติดต่อ🔥</h1>
-    <p class="bio">กดปุ่มด้านล่างเพื่อ ติดต่อหรือโดเนท👇</p>
 
-    <div class="links">
-      <a href="https://line.me/ti/p/XMyJgKRDBZ" target="_blank" rel="noopener noreferrer" class="btn line">
-        LINE
-      </a>
-      <a href="https://www.instagram.com/non_pim1?cnvx=MXRrazNkcGl5eWx6Ng%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="btn ig">
-        Instagram
-      </a>
-      <a href="https://www.facebook.com/withyannth?" target="_blank" rel="noopener noreferrer" class="btn fb">
-        Facebook
-      </a>
-      <a href="https://ezdn.app/fartshot" target="_blank" rel="noopener noreferrer" class="btn donate">
-        โดเนท / สนับสนุน
-      </a>
-    </div>
+<!-- SHOOTING STARS -->
+<div class="shooting-stars">
+  <span style="--top:10%;--right:-5%;--delay:0s;--duration:7s"></span>
+  <span style="--top:25%;--right:15%;--delay:2s;--duration:9s"></span>
+  <span style="--top:40%;--right:-10%;--delay:4s;--duration:8s"></span>
+  <span style="--top:55%;--right:20%;--delay:1s;--duration:10s"></span>
+  <span style="--top:70%;--right:-5%;--delay:5s;--duration:8s"></span>
+  <span style="--top:85%;--right:25%;--delay:3s;--duration:9s"></span>
+  <span style="--top:5%;--right:45%;--delay:6s;--duration:11s"></span>
+  <span style="--top:35%;--right:60%;--delay:7s;--duration:10s"></span>
+</div>
 
-    <footer>ขอบคุณที่แวะเข้ามาเยี่ยมชมครับ</footer>
+<!-- PROFILE CARD -->
+<div class="card">
+
+  <div class="avatar">
+    <i class="fa-solid fa-user-astronaut"></i>
   </div>
+
+  <h1>🔥 ช่องทางการติดต่อ 🔥</h1>
+
+  <div class="status">
+    <span class="dot"></span>
+    SOCIAL CONNECTION
+  </div>
+
+  <p class="bio">
+    ยินดีต้อนรับเข้าสู่ช่องทางส่วนตัวของผม<br>
+    เลือกช่องทางที่ต้องการติดต่อได้เลย 👇
+  </p>
+
+  <div class="links">
+
+    <a href="https://line.me/ti/p/XMyJgKRDBZ"
+       target="_blank" rel="noopener noreferrer" class="btn line">
+      <span class="btn-left">
+        <i class="fa-brands fa-line"></i>
+        LINE
+      </span>
+      <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+    </a>
+
+    <a href="https://www.instagram.com/non_pim1?cnvx=MXRrazNkcGl5eWx6Ng%3D%3D&utm_source=qr"
+       target="_blank" rel="noopener noreferrer" class="btn ig">
+      <span class="btn-left">
+        <i class="fa-brands fa-instagram"></i>
+        Instagram
+      </span>
+      <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+    </a>
+
+    <a href="https://www.facebook.com/withyannth?"
+       target="_blank" rel="noopener noreferrer" class="btn fb">
+      <span class="btn-left">
+        <i class="fa-brands fa-facebook"></i>
+        Facebook
+      </span>
+      <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+    </a>
+
+    <a href="https://ezdn.app/fartshot"
+       target="_blank" rel="noopener noreferrer" class="btn donate">
+      <span class="btn-left">
+        <i class="fa-solid fa-heart"></i>
+        โดเนท / สนับสนุน
+      </span>
+      <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+    </a>
+
+  </div>
+
+  <footer>
+    MADE WITH <span>♥</span> | THANK YOU FOR VISITING
+  </footer>
+
+</div>
+
 </body>
 </html>
