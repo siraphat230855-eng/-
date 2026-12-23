@@ -94,23 +94,17 @@ body {
   }
 }
 
-/* MAIN CARD - TRANSPARENT GLASS */
+/* MAIN CARD */
 .card {
   width: 100%;
   max-width: 430px;
   padding: 35px 25px 25px;
   border: 1px solid rgba(255,255,255,.20);
   border-radius: 28px;
-
-  /* ปรับความโปร่งใสของฉากหลัก */
   background: rgba(20,20,38,.28);
-
   box-shadow: 0 0 35px rgba(130,60,255,.12);
-
-  /* เบลอเล็กน้อย ให้เห็นดาวด้านหลัง */
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
-
   text-align: center;
   position: relative;
   animation: appear .8s ease;
@@ -128,19 +122,25 @@ body {
   }
 }
 
-/* AVATAR */
+/* FAST SHOT PROFILE */
 .avatar {
-  width: 105px;
-  height: 105px;
+  width: 115px;
+  height: 115px;
   margin: auto;
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 43px;
-  background: linear-gradient(135deg,#8b5cf6,#06b6d4);
-  border: 3px solid rgba(255,255,255,.8);
-  box-shadow: 0 0 30px rgba(139,92,246,.55);
+  overflow: hidden;
+  border: 3px solid rgba(192,132,252,.9);
+  box-shadow:
+    0 0 15px rgba(168,85,247,.65),
+    0 0 35px rgba(126,34,206,.35);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
 }
 
 h1 {
@@ -284,8 +284,9 @@ footer span {
 <!-- PROFILE CARD -->
 <div class="card">
 
+  <!-- FAST SHOT PROFILE IMAGE -->
   <div class="avatar">
-    <i class="fa-solid fa-user-astronaut"></i>
+    <img src="profile.webp" alt="FAST SHOT Profile">
   </div>
 
   <h1>🔥 ช่องทางการติดต่อ 🔥</h1>
