@@ -15,17 +15,59 @@
       align-items: center;
       padding: 20px;
     }
+
+    @property --angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
     .card {
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      position: relative;
+      background: #222235;
       border-radius: 20px;
       padding: 32px 24px;
       width: 100%;
       max-width: 400px;
       text-align: center;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      z-index: 1;
     }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 23px;
+      background: conic-gradient(
+        from var(--angle),
+        #ff0055,
+        #ff7700,
+        #ffee00,
+        #00dd55,
+        #00bbff,
+        #8833ff,
+        #ff0055
+      );
+      z-index: -1;
+      animation: spinBorder 4s linear infinite;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: #222235;
+      z-index: -1;
+    }
+
+    @keyframes spinBorder {
+      to {
+        --angle: 360deg;
+      }
+    }
+
     .avatar {
       width: 90px;
       height: 90px;
